@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -352,7 +353,7 @@ class CadastroProdutoMockitoTest {
             List<Produto> resultado = cadastro.produtosVendidosEm("BRL")
                 .stream()
                 .filter(p -> p.getPrecoUnitario() < 500.0f)
-                .toList();
+                .collect(Collectors.toList());
 
             // Assert
             assertEquals(2, resultado.size());

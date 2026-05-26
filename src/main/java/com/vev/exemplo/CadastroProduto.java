@@ -3,6 +3,7 @@ package com.vev.exemplo;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Classe responsável por gerenciar o cadastro de produtos.
@@ -82,7 +83,7 @@ public class CadastroProduto {
     public List<Produto> produtosVendidosEm(String moeda) {
         return produtos.stream()
             .filter(prod -> prod.getMoeda().equals(moeda))
-            .toList();
+            .collect(Collectors.toList());
     }
 
     /**
@@ -94,6 +95,6 @@ public class CadastroProduto {
     public List<Produto> produtosMaisBaratosQue(float valor) {
         return produtos.stream()
             .filter(prod -> prod.getPrecoUnitario() < valor)
-            .toList();
+            .collect(Collectors.toList());
     }
 }
